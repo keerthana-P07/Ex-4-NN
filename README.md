@@ -1,8 +1,8 @@
 
-<H3>ENTER YOUR NAME</H3>
-<H3>ENTER YOUR REGISTER NO.</H3>
+<H3>ENTER YOUR NAME P KEERTHANA</H3>
+<H3>ENTER YOUR REGISTER NO. 212225230138</H3>
 <H3>EX. NO.4</H3>
-<H3>DATE:</H3>
+<H3>DATE:30-11-2026</H3>
 <H1 ALIGN =CENTER>Implementation of MLP with Backpropagation for Multiclassification</H1>
 <H3>Aim:</H3>
 To implement a Multilayer Perceptron for Multi classification
@@ -115,12 +115,70 @@ Normalize our dataset.
 8. Finally, call the functions confusion_matrix(), and the classification_report() in order to evaluate the performance of our classifier.
 
 <H3>Program:</H3> 
+```
+import pandas as pd
+import sklearn
 
-Insert your code here
+from sklearn.preprocessing import LabelEncoder
+from sklearn.model_selection import train_test_split
+from sklearn.preprocessing import StandardScaler
+from sklearn.neural_network import MLPClassifier
+from sklearn.metrics import classification_report, confusion_matrix
+
+# Load dataset
+data = pd.read_csv("C:/Dev-Cpp/TDM-GCC-64/bin/wine_dataset.csv")
+
+# Separate input and output
+X = data.drop("Class", axis=1)
+y = data["Class"]
+
+# Convert categorical values into numerical values
+le = LabelEncoder()
+y = le.fit_transform(y)
+
+print(X.head())
+print(y[:5])
+
+# Split dataset
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.2, random_state=42, stratify=y
+)
+
+# Feature scaling
+scaler = StandardScaler()
+X_train = scaler.fit_transform(X_train)
+X_test = scaler.transform(X_test)
+
+# Create MLP classifier
+mlp = MLPClassifier(
+    hidden_layer_sizes=(10, 10, 10),
+    max_iter=1000,
+    random_state=42
+)
+
+# Train the model
+mlp.fit(X_train, y_train)
+
+# Make predictions
+predictions = mlp.predict(X_test)
+
+print(predictions)
+
+# Evaluate the model
+print(confusion_matrix(y_test, predictions))
+
+print(classification_report(
+    y_test,
+    predictions,
+    target_names=le.classes_
+))
+```
 
 <H3>Output:</H3>
+<img width="1043" height="670" alt="AdobeExpressPhotos_7a7c966dd0e141c8bc7bd5a31ec6c5aa_CopyEdited" src="https://github.com/user-attachments/assets/59d69824-9aa6-46fa-9752-d946e26a3d1d" />
+<img width="657" height="237" alt="AdobeExpressPhotos_52ba73559e074f8e8a2a33451f1b9125_CopyEdited" src="https://github.com/user-attachments/assets/bfab7748-5edd-4297-8d34-9e8d112e0d46" />
 
-Show your results here
+
 
 <H3>Result:</H3>
 Thus, MLP is implemented for multi-classification using python.
