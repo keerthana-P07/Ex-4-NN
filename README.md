@@ -115,7 +115,6 @@ Normalize our dataset.
 8. Finally, call the functions confusion_matrix(), and the classification_report() in order to evaluate the performance of our classifier.
 
 <H3>Program:</H3> 
-```
 import pandas as pd
 import sklearn
 
@@ -172,7 +171,6 @@ print(classification_report(
     predictions,
     target_names=le.classes_
 ))
-```
 
 <H3>Output:</H3>
 <img width="1043" height="670" alt="AdobeExpressPhotos_7a7c966dd0e141c8bc7bd5a31ec6c5aa_CopyEdited" src="https://github.com/user-attachments/assets/59d69824-9aa6-46fa-9752-d946e26a3d1d" />
